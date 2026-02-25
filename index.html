@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>Tile Tapper</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main id="app">
+      <section id="startScreen" class="screen active" aria-labelledby="gameTitle">
+        <div class="panel start-panel">
+          <h1 id="gameTitle">Tile Tapper</h1>
+          <p class="subtitle">A tactical neon hex-run. Pick a color, then specialize as manual striker or idle architect.</p>
+
+          <div class="color-picker-wrap">
+            <h2>Conquest Color</h2>
+            <div id="colorSwatches" class="swatches" role="radiogroup" aria-label="Conquest color"></div>
+            <label class="custom-color-label" for="customColorInput">Custom color</label>
+            <input id="customColorInput" type="color" value="#35c66b" />
+          </div>
+
+          <div class="start-actions">
+            <button id="startRunBtn" class="btn btn-primary">Start Run</button>
+            <button id="hardResetBtn" class="btn btn-danger">Hard Reset</button>
+          </div>
+          <p class="small-note">Hard Reset clears all skill progress and saved color.</p>
+        </div>
+      </section>
+
+      <section id="gameScreen" class="screen" aria-label="Gameplay">
+        <header class="hud">
+          <div class="hud-item"><span class="label">Run Points</span><span id="hudRunPoints">0</span></div>
+          <div class="hud-item"><span class="label">Credits</span><span id="hudBankPoints">0</span></div>
+          <div class="hud-item"><span class="label">Macro Cores</span><span id="hudMacroCores">0</span></div>
+          <div class="hud-item"><span class="label">Tap Power</span><span id="hudTapPower">1</span></div>
+          <div class="hud-item"><span class="label">Idle DPS</span><span id="hudIdleDps">0.0</span></div>
+          <div class="hud-item"><span class="label">Timer</span><span id="hudTimer">00:00</span></div>
+          <div class="hud-item"><span class="label">Tile HP</span><span id="hudTileHp">--</span></div>
+          <div class="hud-item hud-action"><button id="pauseBtn" class="btn btn-small" type="button">Pause</button></div>
+        </header>
+
+        <div id="canvasWrap">
+          <canvas id="gameCanvas" aria-label="Hex map"></canvas>
+          <div id="pauseOverlay" class="pause-overlay hidden" aria-label="Pause menu">
+            <div class="pause-panel">
+              <h3>Paused</h3>
+              <p>Timer and idle damage are paused.</p>
+              <div class="pause-actions">
+                <button id="resumeBtn" class="btn btn-primary" type="button">Resume</button>
+                <button id="pauseResetRunBtn" class="btn" type="button">Restart Run</button>
+                <button id="pauseHardResetBtn" class="btn btn-danger" type="button">Hard Reset Save</button>
+                <button id="pauseToStartBtn" class="btn" type="button">Back To Color Screen</button>
+              </div>
+            </div>
+          </div>
+          <div id="tutorialTip" class="tutorial hidden">
+            <span>Tap the highlighted hex to conquer it. Then move to a neighboring tile.</span>
+            <button id="closeTutorialBtn" class="btn btn-small">Got it</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="recapScreen" class="screen" aria-labelledby="recapTitle">
+        <div class="panel recap-panel">
+          <h2 id="recapTitle">Run Debrief</h2>
+          <div class="recap-stats" id="recapStats"></div>
+          <p class="subtitle recap-subtitle">Spend credits in the skill graph. Left branch boosts manual taps, right branch boosts idle damage.</p>
+          <div class="bank-summary">Credits: <strong id="skillBankPointsLabel">0</strong> | Macro Cores (stored): <strong id="skillMacroCoresLabel">0</strong></div>
+          <div id="skillTreeBoard" class="skill-tree-board" aria-label="Skill tree graph">
+            <svg id="skillLinks" class="skill-links" viewBox="0 0 1680 760" preserveAspectRatio="none"></svg>
+            <div id="skillTreeNodes" class="skill-tree-nodes"></div>
+          </div>
+
+          <div class="recap-actions">
+            <button id="newRunBtn" class="btn btn-primary">Start New Run</button>
+            <button id="backToStartBtn" class="btn">Change Color</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="main.js"></script>
+  </body>
+</html>
