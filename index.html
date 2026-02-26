@@ -37,6 +37,11 @@
           <div class="hud-item"><span class="label">Idle DPS</span><span id="hudIdleDps">0.0</span></div>
           <div class="hud-item"><span class="label">Timer</span><span id="hudTimer">00:00</span></div>
           <div class="hud-item"><span class="label">Tile HP</span><span id="hudTileHp">--</span></div>
+          <div class="hud-item hud-action">
+            <span class="label">Ability</span>
+            <button id="abilityBtn" class="btn btn-small" type="button">Arm Pulse</button>
+            <span id="hudAbility">Locked</span>
+          </div>
           <div class="hud-item hud-action"><button id="pauseBtn" class="btn btn-small" type="button">Pause</button></div>
         </header>
 
@@ -65,16 +70,53 @@
         <div class="panel recap-panel">
           <h2 id="recapTitle">Run Debrief</h2>
           <div class="recap-stats" id="recapStats"></div>
-          <p class="subtitle recap-subtitle">Spend credits in the skill graph. Left branch boosts manual taps, right branch boosts idle damage.</p>
+          <p class="subtitle recap-subtitle">Spend credits in the skill graph. Manual, Utility, and Idle paths are separate, with an Ability branch for charged actives.</p>
+          <p id="recapComboLine" class="combo-summary">Combo Hexes | 7: 0    21: 0</p>
           <div class="bank-summary">Credits: <strong id="skillBankPointsLabel">0</strong> | Macro Cores (stored): <strong id="skillMacroCoresLabel">0</strong></div>
           <div id="skillTreeBoard" class="skill-tree-board" aria-label="Skill tree graph">
-            <svg id="skillLinks" class="skill-links" viewBox="0 0 1680 760" preserveAspectRatio="none"></svg>
+            <svg id="skillLinks" class="skill-links" viewBox="0 0 1940 900" preserveAspectRatio="none"></svg>
             <div id="skillTreeNodes" class="skill-tree-nodes"></div>
           </div>
 
           <div class="recap-actions">
             <button id="newRunBtn" class="btn btn-primary">Start New Run</button>
             <button id="backToStartBtn" class="btn">Change Color</button>
+            <button id="enterZoneBtn" class="btn btn-primary hidden">Enter ...The Zone...</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="zoneScreen" class="screen" aria-labelledby="zoneTitle">
+        <div class="zone-shell">
+          <header class="zone-topbar">
+            <div class="zone-title-wrap">
+              <h2 id="zoneTitle">...The Zone...</h2>
+              <p class="zone-subtitle">A black expanse. Spend Macro Cores to shape hex plots.</p>
+            </div>
+            <div class="zone-core-readout">Macro Cores: <strong id="zoneMacroCoresLabel">0</strong></div>
+          </header>
+
+          <div class="zone-controls">
+            <div class="zone-tool-group">
+              <button id="zoneToolBuild" class="btn btn-small zone-tool active" type="button">Build (+5)</button>
+              <button id="zoneToolRaise" class="btn btn-small zone-tool" type="button">Raise (+1)</button>
+              <button id="zoneToolLower" class="btn btn-small zone-tool" type="button">Lower (+1)</button>
+              <button id="zoneToolPaint" class="btn btn-small zone-tool" type="button">Paint (+1)</button>
+              <button id="zoneToolMaterial" class="btn btn-small zone-tool" type="button">Material (+1)</button>
+            </div>
+            <label class="zone-control-label" for="zoneColorInput">Plot Color</label>
+            <input id="zoneColorInput" type="color" value="#7b8e9c" />
+            <label class="zone-control-label" for="zoneMaterialSelect">Material</label>
+            <select id="zoneMaterialSelect">
+              <option value="basalt">Basalt</option>
+              <option value="oxide">Oxide</option>
+              <option value="alloy">Alloy</option>
+            </select>
+            <button id="zoneBackBtn" class="btn" type="button">Back To Debrief</button>
+          </div>
+
+          <div id="zoneCanvasWrap">
+            <canvas id="zoneCanvas" aria-label="The Zone map"></canvas>
           </div>
         </div>
       </section>
